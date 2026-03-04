@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Oreyzon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <section id="loginView" class="auth-view hidden">
+      <div class="auth-card">
+        <p class="eyebrow">Oreyzon</p>
+        <h1>ورود ادمین</h1>
+        <p id="loginHint" class="auth-hint">برای مدیریت پنل وارد شوید.</p>
+        <div id="authWarning" class="security-banner hidden"></div>
+        <form id="loginForm" class="auth-form">
+          <label>
+            نام کاربری
+            <input id="loginUsername" name="username" autocomplete="username" required />
+          </label>
+          <label>
+            رمز عبور
+            <input id="loginPassword" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <button id="loginSubmitBtn" type="submit">ورود</button>
+        </form>
+        <p id="loginMessage" class="message"></p>
+      </div>
+    </section>
+
+    <main id="appShell" class="layout hidden">
+      <aside class="sidebar">
+        <div class="brand">
+          <p class="eyebrow">Oreyzon</p>
+          <h2>کنترل‌پنل</h2>
+        </div>
+        <nav class="nav-menu">
+          <button class="nav-btn active" data-view-target="dashboard">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 4h7v7H4V4zm9 0h7v5h-7V4zM4 13h7v7H4v-7zm9-2h7v9h-7v-9z"></path>
+            </svg>
+            <span>داشبورد</span>
+          </button>
+          <button class="nav-btn" data-view-target="users">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 19a4 4 0 0 1 4 4H4a4 4 0 0 1 4-4h8zM12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+            </svg>
+            <span>پنل کاربران</span>
+          </button>
+          <button class="nav-btn" data-view-target="settings">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 9.2A2.8 2.8 0 1 0 12 14.8 2.8 2.8 0 0 0 12 9.2zm8.1 2.8c0-.5 0-1-.1-1.5l2-1.5-2-3.5-2.4.8a7.7 7.7 0 0 0-2.6-1.5L14.6 2h-5.2l-.4 2.8A7.7 7.7 0 0 0 6.4 6.3L4 5.5 2 9l2 1.5a9.6 9.6 0 0 0 0 3L2 15l2 3.5 2.4-.8c.8.7 1.7 1.2 2.6 1.5l.4 2.8h5.2l.4-2.8c.9-.3 1.8-.8 2.6-1.5l2.4.8 2-3.5-2-1.5c.1-.5.1-1 .1-1.5z"></path>
+            </svg>
+            <span>تنظیمات</span>
+          </button>
+          <button class="nav-btn" data-view-target="loadbalancer">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 6h16M4 12h16M4 18h16M7 6v12M17 6v12"></path>
+            </svg>
+            <span>لودبالانسر</span>
+          </button>
+          <button class="nav-btn" data-view-target="operations">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 12h16M12 4v16M6 6l12 12M18 6 6 18"></path>
+            </svg>
+            <span>عملیات</span>
+          </button>
+        </nav>
+      </aside>
+
+      <section class="shell">
+        <header class="hero">
+          <h1>Oreyzon</h1>
+          <div class="hero-controls">
+            <div class="admin-chip">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm7 9a7 7 0 0 0-14 0"></path></svg>
+              <span id="adminUsername">-</span>
+            </div>
+            <button id="logoutBtn" type="button" class="ghost">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 7l5 5-5 5M20 12H9M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h6"></path></svg>
+              <span>خروج</span>
+            </button>
+            <div class="theme-switch" role="group" aria-label="Theme mode">
+              <button class="theme-option" type="button" data-theme-select="light">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v2m0 12v2M4 12h2m12 0h2M6.3 6.3l1.4 1.4m8.6 8.6 1.4 1.4m0-11.4-1.4 1.4m-8.6 8.6-1.4 1.4M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"></path></svg>
+                <span>Light</span>
+              </button>
+              <button class="theme-option" type="button" data-theme-select="dark">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"></path></svg>
+                <span>Dark</span>
+              </button>
+            </div>
+          </div>
+        </header>
+        <div id="securityBanner" class="security-banner hidden"></div>
+
+        <section id="setupGate" class="setup-gate hidden">
+          <div class="setup-head">
+            <h2>راه‌اندازی اولیه</h2>
+            <span id="setupStatusText">در حال بررسی...</span>
+          </div>
+          <div class="setup-steps">
+            <span id="setupStep1" class="step active">1) Preflight</span>
+            <span id="setupStep2" class="step">2) Domain</span>
+            <span id="setupStep3" class="step">3) Service</span>
+            <span id="setupStep4" class="step">4) Install</span>
+          </div>
+          <div class="row">
+            <button id="setupPreflightBtn" type="button">بررسی پیش‌نیاز</button>
+          </div>
+          <form id="setupForm" class="setup-form">
+            <label>
+              NS Subdomain
+              <input name="ns_subdomain" placeholder="t.example.com" required />
+            </label>
+            <label>
+              Profile
+              <select name="network_profile">
+                <option value="balanced">balanced</option>
+                <option value="stable">stable</option>
+                <option value="lossy">lossy</option>
+                <option value="iran-optimized">iran-optimized</option>
+              </select>
+            </label>
+            <label>
+              Tunnel
+              <select name="tunnel_mode">
+                <option value="socks">socks</option>
+                <option value="ssh">ssh</option>
+                <option value="vless">vless</option>
+              </select>
+            </label>
+            <label class="setup-vless-field hidden">
+              VLESS Port
+              <input name="vless_port" type="number" min="1" max="65535" value="21080" />
+            </label>
+            <label class="setup-vless-field hidden">
+              VLESS UUID
+              <input name="vless_uuid" placeholder="auto" />
+            </label>
+            <label>
+              MTU
+              <input name="mtu" type="number" min="512" max="1500" value="1100" />
+            </label>
+            <label>
+              Adaptive MTU
+              <select name="adaptive_mtu">
+                <option value="true">true</option>
+                <option value="false">false</option>
+              </select>
+            </label>
+            <div class="row">
+              <button id="setupInstallBtn" type="submit">نصب و ساخت سرویس</button>
+            </div>
+          </form>
+        </section>
+
+        <section class="view-pane active" data-view-pane="dashboard">
+          <section class="metrics" id="metrics">
+            <article>
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 19h16M6 16V9m4 7V5m4 11v-8m4 8V6"></path>
+                </svg>
+                سرویس
+              </h2>
+              <p id="serviceState" class="value">-</p>
+              <small id="serviceEnabled">فعال‌سازی: -</small>
+            </article>
+            <article>
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 19a4 4 0 0 1 4 4H4a4 4 0 0 1 4-4h8zM12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path>
+                </svg>
+                کل کاربران
+              </h2>
+              <p id="usersTotal" class="value">0</p>
+              <small id="usersBreakdown">فعال 0 | منقضی 0 | غیرفعال 0</small>
+            </article>
+            <article>
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 13h4l2 4 4-10 2 6h4"></path>
+                </svg>
+                مصرف ترافیک
+              </h2>
+              <p id="trafficUsed" class="value">0 GB</p>
+              <small id="trafficQuota">سقف 0 GB</small>
+            </article>
+            <article>
+              <h2>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M5 19h14M7 16l3-3 2 2 5-5"></path>
+                </svg>
+                درصد مصرف
+              </h2>
+              <p id="trafficPercent" class="value">0%</p>
+              <small id="trafficRemain">باقی‌مانده 0 GB</small>
+            </article>
+          </section>
+
+          <section class="line-block">
+            <div class="row actions">
+              <button data-service="start">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l10 6-10 6V6z"></path></svg>
+                <span>شروع</span>
+              </button>
+              <button data-service="restart">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v6h-6"></path></svg>
+                <span>راه‌اندازی مجدد</span>
+              </button>
+              <button data-service="stop">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7h10v10H7z"></path></svg>
+                <span>توقف</span>
+              </button>
+              <button id="refreshBtn" class="ghost">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v6h-6"></path></svg>
+                <span>بروزرسانی</span>
+              </button>
+            </div>
+          </section>
+        </section>
+
+        <section class="view-pane" data-view-pane="users">
+          <section class="line-block">
+            <form id="createUserForm" class="create-user">
+              <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 19a4 4 0 0 1 4 4H4a4 4 0 0 1 4-4h8zM12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg>
+                <input aria-label="نام کاربری" name="username" placeholder="نام کاربری" required />
+              </div>
+              <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3M6 11h12v9H6v-9z"></path></svg>
+                <input aria-label="رمز عبور" name="password" placeholder="رمز عبور" type="password" required />
+              </div>
+              <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13h4l2 4 4-10 2 6h4"></path></svg>
+                <input aria-label="حجم مجاز" name="quota_gb" placeholder="حجم (GB)" type="number" min="0" step="0.1" value="10" required />
+              </div>
+              <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v10M7 12h10"></path></svg>
+                <input aria-label="محدودیت آی پی" name="ip_limit" placeholder="IP" type="number" min="1" max="16" value="1" required />
+              </div>
+              <div class="input-wrap">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5l3 2M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z"></path></svg>
+                <input aria-label="انقضا" name="expires_at" placeholder="انقضا (اختیاری)" />
+              </div>
+              <button type="submit">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+                <span>ساخت کاربر</span>
+              </button>
+            </form>
+            <div id="usersBody" class="users-list"></div>
+          </section>
+        </section>
+
+        <section class="view-pane" data-view-pane="settings">
+          <section class="line-block">
+            <form id="settingsForm" class="settings-grid">
+              <label>
+                زیر‌دامنه NS
+                <input name="NS_SUBDOMAIN" />
+              </label>
+              <label>
+                پروفایل شبکه
+                <select name="NETWORK_PROFILE">
+                  <option value="">-</option>
+                  <option value="stable">stable</option>
+                  <option value="balanced">balanced</option>
+                  <option value="lossy">lossy</option>
+                  <option value="iran-optimized">iran-optimized</option>
+                </select>
+              </label>
+              <label>
+                MTU
+                <input name="MTU_VALUE" type="number" min="512" max="1500" />
+              </label>
+              <label>
+                MTU تطبیقی
+                <select name="ADAPTIVE_MTU">
+                  <option value="">-</option>
+                  <option value="true">true</option>
+                  <option value="false">false</option>
+                </select>
+              </label>
+              <label>
+                حالت تونل
+                <select name="TUNNEL_MODE">
+                  <option value="">-</option>
+                  <option value="socks">socks</option>
+                  <option value="ssh">ssh</option>
+                  <option value="vless">vless</option>
+                </select>
+              </label>
+              <label class="settings-vless-field hidden">
+                VLESS Port
+                <input name="VLESS_PORT" type="number" min="1" max="65535" value="21080" />
+              </label>
+              <label class="settings-vless-field wide hidden">
+                VLESS UUID
+                <input name="VLESS_UUID" placeholder="UUID" />
+              </label>
+              <label>
+                پورت UDP
+                <input name="DNSTT_UDP_PORT" type="number" min="1" max="65535" />
+              </label>
+              <label>
+                پورت مقصد
+                <input name="DNSTT_TARGET_PORT" type="number" min="1" max="65535" />
+              </label>
+              <label class="wide">
+                دامنه Runtime
+                <input name="DNSTT_DOMAIN" />
+              </label>
+              <div class="wide row actions">
+                <button type="submit">ذخیره تنظیمات</button>
+                <button type="button" id="saveAndRestart" class="ghost">ذخیره + ریستارت سرویس</button>
+              </div>
+            </form>
+            <section id="vlessProfileCard" class="vless-profile hidden">
+              <h3>VLESS over dnstt</h3>
+              <div class="vless-row">
+                <label>
+                  Local Port
+                  <input id="vlessLocalPort" type="number" min="1" max="65535" value="1081" />
+                </label>
+                <button id="vlessRefreshBtn" type="button" class="ghost">بروزرسانی لینک</button>
+              </div>
+              <div class="vless-row">
+                <input id="vlessLocalLink" class="mono" readonly placeholder="vless://..." />
+                <button id="vlessCopyBtn" type="button">کپی لینک</button>
+              </div>
+            </section>
+            <form id="passwordForm" class="password-form">
+              <label>
+                رمز فعلی
+                <input name="current_password" type="password" minlength="8" required />
+              </label>
+              <label>
+                رمز جدید
+                <input name="new_password" type="password" minlength="8" required />
+              </label>
+              <button type="submit">تغییر رمز ادمین</button>
+            </form>
+          </section>
+        </section>
+
+        <section class="view-pane" data-view-pane="loadbalancer">
+          <section class="line-block">
+            <form id="lbForm" class="lb-form">
+              <label>
+                Listen Port
+                <input name="listen_port" type="number" min="1" max="65535" value="19080" required />
+              </label>
+              <label>
+                Algorithm
+                <select name="algorithm">
+                  <option value="weighted_round_robin">weighted_round_robin</option>
+                </select>
+              </label>
+              <div class="row">
+                <button type="button" id="lbAddTargetBtn" class="ghost">افزودن Target</button>
+              </div>
+              <div id="lbTargets" class="lb-targets"></div>
+              <div class="row">
+                <button type="submit">اعمال Load Balancer</button>
+                <button type="button" id="lbDisableBtn" class="ghost">غیرفعال‌سازی LB</button>
+                <button type="button" id="lbRefreshBtn" class="ghost">بروزرسانی</button>
+              </div>
+            </form>
+          </section>
+        </section>
+
+        <section class="view-pane" data-view-pane="operations">
+          <section class="line-block">
+            <div class="diag-grid">
+              <article class="diag-card">
+                <h3>احراز هویت</h3>
+                <p id="diagAuthValue">-</p>
+                <small id="diagAuthMeta">-</small>
+              </article>
+              <article class="diag-card">
+                <h3>نصب</h3>
+                <p id="diagSetupValue">-</p>
+                <small id="diagSetupMeta">-</small>
+              </article>
+              <article class="diag-card">
+                <h3>Agent</h3>
+                <p id="diagAgentValue">-</p>
+                <small id="diagAgentMeta">-</small>
+              </article>
+              <article class="diag-card">
+                <h3>سرویس</h3>
+                <p id="diagServiceValue">-</p>
+                <small id="diagServiceMeta">-</small>
+              </article>
+              <article class="diag-card">
+                <h3>Load Balancer</h3>
+                <p id="diagLbValue">-</p>
+                <small id="diagLbMeta">-</small>
+              </article>
+              <article class="diag-card">
+                <h3>Runtime</h3>
+                <p id="diagRuntimeValue">-</p>
+                <small id="diagRuntimeMeta">-</small>
+              </article>
+            </div>
+            <div class="row actions">
+              <button id="diagRefreshBtn" type="button">بروزرسانی سلامت</button>
+              <button id="reconfigureBtn" type="button" class="ghost">بازپیکربندی سریع</button>
+              <button id="checkPreflightBtn" type="button" class="ghost">Preflight</button>
+            </div>
+          </section>
+        </section>
+
+        <p id="message" class="message"></p>
+      </section>
+    </main>
+    <script src="/app.js" type="module"></script>
+  </body>
+</html>

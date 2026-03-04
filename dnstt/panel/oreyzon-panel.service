@@ -1,0 +1,17 @@
+[Unit]
+Description=Oreyzon Web Panel
+After=network.target oreyzon-agent.service
+Requires=oreyzon-agent.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /opt/oreyzon/panel/server.py --host 0.0.0.0 --port 9090
+Restart=always
+RestartSec=2
+User=root
+Group=root
+Environment=OREYZON_AGENT_SOCKET=/run/oreyzon-agent.sock
+Environment=OREYZON_AGENT_TOKEN_FILE=/etc/dnstt/panel/agent.token
+
+[Install]
+WantedBy=multi-user.target
